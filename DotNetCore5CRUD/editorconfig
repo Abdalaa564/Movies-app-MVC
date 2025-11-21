@@ -1,0 +1,33 @@
+# .editorconfig file - لضبط قواعد التنسيق والترميز للمشروع
+root = true
+
+# تنسيق عام لجميع الملفات
+[*]
+charset = utf-8
+end_of_line = crlf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# إعدادات خاصة لملفات C#
+[*.cs]
+indent_style = space
+indent_size = 4
+charset = utf-8
+dotnet_sort_system_directives_first = true
+dotnet_separate_import_directive_groups = true
+
+# نمط الكود
+csharp_new_line_before_open_brace = all
+csharp_indent_case_contents = true
+csharp_indent_switch_labels = true
+
+# nullability
+dotnet_style_require_accessibility_modifiers = always
+dotnet_style_explicit_tuple_names = true
+dotnet_style_null_propagation = true:suggestion
+
+# code style
+dotnet_style_qualification_for_field = false
+dotnet_style_qualification_for_property = false
+dotnet_style_qualification_for_method = false
+dotnet_style_qualification_for_event = false

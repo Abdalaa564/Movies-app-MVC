@@ -1,0 +1,65 @@
+﻿@model AokmMovies.ViewModels.RegisterUserViewModel
+
+@{
+    ViewData["Title"] = "Register";
+    Layout = "~/Views/Shared/_NoNavbarLayout.cshtml";
+
+}
+
+<link rel="stylesheet" href="~/css/register.css" asp-append-version="true" />
+
+<div style="max-width: 100%; padding-bottom: 60px;">
+<h1 style="color: rgb(229, 9, 20); margin: 20px 160px;">AOKM</h1>
+    <div class="container" style="max-width: 450px; color: white; background-color: rgba(0, 0, 0, 0.6); border-radius: 15px; padding: 60px;">
+    <h1 style="font-size: 2rem; color: rgb(255, 255, 255);">Sign In</h1>
+
+    <h4 style ="color: rgb(255, 255, 255);">Create a New Account</h4>
+    <hr />
+    <div class="row">
+        <div class="col-md-12">
+            <form asp-action="Register">
+                <div asp-validation-summary="All" class="text-danger"></div>
+                <div class="form-group floating-label">
+                    <input asp-for="UserName" class="form-control" placeholder=" " />
+                    <label asp-for="UserName">Username</label>
+                    <span asp-validation-for="UserName" class="text-danger"></span>
+                </div>
+                <div class="form-group floating-label">
+                    <input asp-for="Email" class="form-control" placeholder=" " />
+                    <label asp-for="Email">Email or mobile number</label>
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="form-group floating-label">
+                    <input asp-for="Password" class="form-control" autocomplete="off" placeholder=" " />
+                    <label asp-for="Password">Password</label>
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+                <div class="form-group floating-label">
+                    <input asp-for="ConfirmPassword" class="form-control" autocomplete="off" placeholder=" " />
+                    <label asp-for="ConfirmPassword">ConfirmPassword</label>
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </div>
+                <div class="form-group floating-label">
+                    <input asp-for="Address" class="form-control" placeholder=" " />
+                    <label asp-for="Address">Address</label>
+                    <span asp-validation-for="Address" class="text-danger"></span>
+                </div>
+                <div class="form-group floating-label">
+                    <input asp-for="DateOfBirth" class="form-control" type="date" placeholder=" " />
+                    <label asp-for="DateOfBirth">DateOfBirth</label>
+                    <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <input type="submit" value="Create" class="btn btn-primary w-100 mt-3" />
+                </div>
+            </form>
+        </div>
+    </div>
+        <h8 style=" font-weight: 400; margin-block: 0px; margin: 16px 0px 0px; color: rgba(255, 255, 255, 0.7); font-size: 1rem;">New to AOKM? <a asp-action="Login">Sign up now.</a></h8>
+        <br />
+    <h8 style="margin-top:10px; font-weight: 400; color: rgba(255, 255, 255, 0.5); font-size: 0.8125rem;">This page is protected by Google reCAPTCHA to ensure you're not a bot.</h8>
+    </div>
+</div>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
